@@ -1,0 +1,149 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+app-example
+
+# generated native folders
+/ios
+/android
+# dependencies
+
+node_modules/
+
+# Expo
+
+.expo/
+dist/
+web-build/
+
+# Expo generated
+
+expo-env.d.ts
+
+# Metro
+
+.metro-health-check*
+
+# Logs
+
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# macOS
+
+.DS_Store
+
+# Windows
+
+Thumbs.db
+desktop.ini
+
+# Environment Variables
+
+.env
+.env.*
+!.env.example
+
+# TypeScript
+
+*.tsbuildinfo
+
+# IDE
+
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+.idea/
+
+# Android
+
+android/
+
+# iOS
+
+ios/
+
+# Build outputs
+
+build/
+coverage/
+
+# Temporary files
+
+tmp/
+temp/
+.cache/
+
+# React Native
+
+*.hprof
+
+# NativeWind
+
+.nativewind/
+
+# Supabase local development
+
+supabase/.temp/
+supabase/.branches/
+
+# Testing
+
+jest-cache/
+test-results/
+
+# Local config
+
+local.properties
+
+# Generated assets
+
+*.apk
+*.aab
+
+# Misc
+
+*.orig
+*.rej
+*.swp
+*.swo
