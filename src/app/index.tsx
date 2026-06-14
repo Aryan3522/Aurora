@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { View, StyleSheet, Dimensions, SafeAreaView, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, SafeAreaView, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import Animated, { 
@@ -10,8 +10,7 @@ import Animated, {
   withRepeat, 
   withTiming,
   withSequence,
-  Easing,
-  SlideInDown
+  Easing
 } from 'react-native-reanimated';
 import { LinearGradient } from 'expo-linear-gradient';
 import { LucideMic, LucideDroplet, LucideMoon, LucideCheckCircle, LucideUtensils } from 'lucide-react-native';
@@ -19,9 +18,6 @@ import { LucideMic, LucideDroplet, LucideMoon, LucideCheckCircle, LucideUtensils
 import { Typography } from '@/src/components/ui/typography';
 import { Button } from '@/src/components/ui/button';
 
-const { width } = Dimensions.get('window');
-
-// Feature Badge Component
 const FeatureBadge = ({ icon: Icon, text, delay, color, top, left, right }: any) => {
   const float = useSharedValue(0);
 
@@ -34,7 +30,7 @@ const FeatureBadge = ({ icon: Icon, text, delay, color, top, left, right }: any)
       -1,
       true
     );
-  }, []);
+  }, [float]);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: float.value }],
@@ -66,7 +62,7 @@ export default function WelcomeScreen() {
       -1,
       true
     );
-  }, []);
+  }, [pulse]);
 
   const orbStyle = useAnimatedStyle(() => ({
     transform: [{ scale: pulse.value }],
@@ -122,22 +118,22 @@ export default function WelcomeScreen() {
 
         {/* Text & Actions Section */}
         <Animated.View 
-          entering={SlideInDown.delay(1000).duration(800).springify()}
+          entering={FadeIn.delay(800).duration(800)}
           style={styles.contentSection}
         >
-          <Animated.View entering={FadeIn.delay(1200).duration(800)}>
+          <View>
             <Typography style={styles.welcomeText}>Welcome to</Typography>
-            <Typography variant="display" style={styles.brandText}>Aurora</Typography>
+            <Typography variant="display" style={styles.brandText} numberOfLines={1} adjustsFontSizeToFit>Aurora</Typography>
             <Typography variant="bodyLarge" style={styles.subtitleText}>
               Your intelligent health companion. Track your habits, sleep, nutrition, and hydration with the power of voice AI.
             </Typography>
-          </Animated.View>
+          </View>
 
           <View style={styles.actionContainer}>
             <Button 
               title="Get Started" 
               onPress={() => router.push('/(auth)/register')}
-              className="w-full mb-4 shadow-lg shadow-primary/30"
+              className="w-full mb-4"
             />
             
             <TouchableOpacity 
@@ -183,10 +179,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#6366F1',
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#6366F1',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.8,
-    shadowRadius: 30,
+    // boxShadow is the modern way to handle shadows on web
+    // @ts-ignore
+    boxShadow: '0 0 30px rgba(99, 102, 241, 0.8)',
     elevation: 10,
     zIndex: 10,
   },

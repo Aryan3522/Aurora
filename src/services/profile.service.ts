@@ -1,75 +1,49 @@
-import { supabase } from './supabase/client';
+import { useUserStore } from '../store/use-user-store';
 
 export interface Profile {
-  id?: string;
+  id: string;
   auth_user_id: string;
   name: string;
   age?: number;
   gender?: string;
   height_cm?: number;
   weight_kg?: number;
-  activity_level?: string;
-  wake_up_time?: string;
-  bed_time?: string;
+  activity_level: string;
+  created_at: string;
 }
 
 export const profileService = {
-  async getProfile(userId: string) {
-    const { data, error } = await supabase
-      .from('profiles')
-      .select('*')
-      .eq('auth_user_id', userId)
-      .single();
-    
-    if (error && error.code !== 'PGRST116') throw error;
-    return data;
+  async getProfile(userId: string): Promise<Profile | null> {
+    console.log('Local Service: Getting profile for', userId);
+    return useUserStore.getState().profile;
   },
 
-  async createProfile(profile: Profile) {
-    const { data, error } = await supabase
-      .from('profiles')
-      .insert([profile])
-      .select()
-      .single();
-    
-    if (error) throw error;
-    return data;
+  async createProfile(profile: Omit<Profile, 'id' | 'created_at'>): Promise<Profile> {
+    console.log('Local Service: Creating profile');
+    const newProfile = {
+      ...profile,
+      id: Math.random().toString(36).substr(2, 9),
+      created_at: new Date().toISOString()
+    };
+    useUserStore.getState().setProfile(newProfile);
+    return newProfile;
   },
 
   async updateProfile(userId: string, updates: Partial<Profile>) {
-    const { data, error } = await supabase
-      .from('profiles')
-      .update(updates)
-      .eq('auth_user_id', userId)
-      .select()
-      .single();
-    
-    if (error) throw error;
-    return data;
+    console.log('Local Service: Updating profile');
+    const current = useUserStore.getState().profile;
+    if (current) {
+      useUserStore.getState().setProfile({ ...current, ...updates });
+    }
   },
 
-  async saveGoals(userId: string, goalTypes: string[]) {
-    // First, delete existing goals to avoid duplicates during onboarding re-runs
-    await supabase.from('user_goals').delete().eq('user_id', userId);
-
-    const goals = goalTypes.map(goal => ({
-      user_id: userId,
-      goal_type: goal
-    }));
-
-    const { error } = await supabase.from('user_goals').insert(goals);
-    if (error) throw error;
+  async saveGoals(profileId: string, goals: string[]) {
+    console.log('Local Service: Saving goals');
+    useUserStore.getState().saveGoals(goals);
   },
 
-  async savePreferences(userId: string, preferences: any) {
-    const { error } = await supabase
-      .from('user_preferences')
-      .upsert({
-        user_id: userId,
-        ...preferences,
-        updated_at: new Date().toISOString()
-      });
-    
-    if (error) throw error;
+  async savePreferences(profileId: string, preferences: any) {
+    console.log('Local Service: Saving preferences');
+    useUserStore.getState().savePreferences(preferences);
   }
 };

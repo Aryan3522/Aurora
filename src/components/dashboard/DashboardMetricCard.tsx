@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Typography } from '../ui/typography';
-import { LucideDroplet, LucideMoon, LucideCheckCircle, LucideUtensils, LucidePlus } from 'lucide-react-native';
+import { LucidePlus } from 'lucide-react-native';
 
 interface DashboardMetricCardProps {
   title: string;
@@ -38,15 +38,27 @@ export function DashboardMetricCard({
       </View>
       
       <View style={styles.content}>
-        <Typography variant="small" className="text-secondary-light dark:text-secondary-dark font-medium tracking-wide uppercase">
+        <Typography variant="small" className="text-secondary-light dark:text-secondary-dark font-semibold tracking-wide uppercase" numberOfLines={1}>
           {title}
         </Typography>
         <View style={styles.valueRow}>
-          <Typography style={styles.value}>{value}</Typography>
-          {unit && <Typography style={styles.unit}>{unit}</Typography>}
+          <Typography 
+            variant="h1"
+            className="text-primary-light dark:text-primary-dark tracking-tight"
+            numberOfLines={1} 
+            adjustsFontSizeToFit
+            minimumFontScale={0.7}
+          >
+            {value}
+          </Typography>
+          {unit && (
+            <Typography variant="caption" className="text-secondary-light dark:text-secondary-dark ml-1 font-medium" numberOfLines={1}>
+              {unit}
+            </Typography>
+          )}
         </View>
         {subtitle && (
-          <Typography variant="small" className="text-secondary-light dark:text-secondary-dark mt-1">
+          <Typography variant="small" className="text-secondary-light dark:text-secondary-dark mt-1" numberOfLines={1}>
             {subtitle}
           </Typography>
         )}
@@ -64,7 +76,7 @@ const styles = StyleSheet.create({
     minHeight: 140,
     justifyContent: 'space-between',
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.03)',
+    borderColor: 'rgba(255, 255, 255, 0.05)', // Match new subtle borders
   },
   header: {
     flexDirection: 'row',
@@ -95,16 +107,5 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'baseline',
     marginTop: 4,
-  },
-  value: {
-    fontSize: 28,
-    fontWeight: '700',
-    color: '#F8FAFC',
-  },
-  unit: {
-    fontSize: 14,
-    color: '#A1A1AA',
-    marginLeft: 4,
-    fontWeight: '500',
   },
 });

@@ -9,6 +9,7 @@ interface ButtonProps {
   isLoading?: boolean;
   disabled?: boolean;
   className?: string;
+  style?: any;
   icon?: React.ReactNode;
 }
 
@@ -19,6 +20,7 @@ export const Button = ({
   isLoading = false,
   disabled = false,
   className = '',
+  style = {},
   icon,
 }: ButtonProps) => {
   const getVariantStyles = () => {
@@ -55,17 +57,22 @@ export const Button = ({
     <TouchableOpacity
       onPress={onPress}
       disabled={disabled || isLoading}
-      activeOpacity={0.7}
-      className={`h-14 rounded-md flex-row items-center justify-center px-6 ${getVariantStyles()} ${className} ${
+      activeOpacity={0.8}
+      className={`h-14 flex-row items-center justify-center px-6 ${getVariantStyles()} ${className} ${
         disabled ? 'opacity-50' : ''
       }`}
+      style={[{ borderRadius: 16 }, style]}
     >
       {isLoading ? (
         <ActivityIndicator color={variant === 'primary' ? 'white' : theme.colors.primary} />
       ) : (
         <View className="flex-row items-center">
           {icon && <View className="mr-2">{icon}</View>}
-          <Text className={`text-base font-semibold ${getTextStyle()}`}>
+          <Text 
+            className={`text-base font-semibold tracking-wide ${getTextStyle()}`}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+          >
             {title}
           </Text>
         </View>

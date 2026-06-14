@@ -6,8 +6,7 @@ import Animated, {
   withRepeat, 
   withTiming, 
   withSequence,
-  Easing,
-  withDelay
+  Easing
 } from 'react-native-reanimated';
 import { LucideSparkles } from 'lucide-react-native';
 import { Typography } from '../ui/typography';
@@ -39,7 +38,7 @@ export function AuroraInsightCard({ insight }: AuroraInsightCardProps) {
       -1,
       true
     );
-  }, []);
+  }, [pulse, float]);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: float.value }],
@@ -67,7 +66,7 @@ export function AuroraInsightCard({ insight }: AuroraInsightCardProps) {
           <View style={styles.iconContainer}>
             <LucideSparkles size={20} color="#8B5CF6" />
           </View>
-          <Typography variant="small" className="text-companion font-semibold tracking-wide uppercase ml-2">
+          <Typography variant="small" className="text-companion font-semibold tracking-wide uppercase ml-2" numberOfLines={1}>
             Aurora Insight
           </Typography>
         </View>

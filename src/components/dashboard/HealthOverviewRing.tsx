@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { View, StyleSheet } from 'react-native';
-import Svg, { Circle, Defs, LinearGradient, Stop, G, Path } from 'react-native-svg';
+import Svg, { Circle, Defs, LinearGradient, Stop, G } from 'react-native-svg';
 import Animated, { 
   useAnimatedProps, 
   useSharedValue, 
@@ -12,7 +12,6 @@ import Animated, {
 import { Typography } from '../ui/typography';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
-const AnimatedPath = Animated.createAnimatedComponent(Path);
 
 interface HealthOverviewRingProps {
   score: number;
@@ -34,7 +33,6 @@ export function HealthOverviewRing({
   const strokeWidth = 24;
   const radius = (size - strokeWidth) / 2;
   const circumference = radius * 2 * Math.PI;
-  const center = size / 2;
 
   // Animation values
   const progress = useSharedValue(0);
@@ -44,7 +42,7 @@ export function HealthOverviewRing({
       duration: 1500,
       easing: Easing.bezier(0.25, 0.1, 0.25, 1),
     });
-  }, [score]);
+  }, [score, progress]);
 
   // Main score ring (thick, gradient)
   const animatedMainProps = useAnimatedProps(() => {
@@ -82,7 +80,17 @@ export function HealthOverviewRing({
 
   return (
     <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
-      <Svg width={size} height={size} style={StyleSheet.absoluteFill}>
+      {/* 
+        We shift the viewBox so that (0,0) is in the center of the SVG.
+        This means any rotation happens automatically around the center, 
+        eliminating the need for 'originX/Y' or 'transform-origin' props.
+      */}
+      <Svg 
+        width={size} 
+        height={size} 
+        viewBox={`${-size/2} ${-size/2} ${size} ${size}`}
+        style={StyleSheet.absoluteFill}
+      >
         <Defs>
           <LinearGradient id="mainGrad" x1="0" y1="0" x2="1" y2="1">
             <Stop offset="0%" stopColor="#3B82F6" />
@@ -95,63 +103,56 @@ export function HealthOverviewRing({
         </Defs>
 
         {/* Background Tracks */}
-        <Circle cx={center} cy={center} r={radius} stroke="rgba(255,255,255,0.05)" strokeWidth={strokeWidth} fill="none" />
-        <Circle cx={center} cy={center} r={innerRadius1} stroke="rgba(255,255,255,0.03)" strokeWidth={12} fill="none" />
-        <Circle cx={center} cy={center} r={innerRadius2} stroke="rgba(255,255,255,0.03)" strokeWidth={12} fill="none" />
-        <Circle cx={center} cy={center} r={innerRadius3} stroke="rgba(255,255,255,0.03)" strokeWidth={12} fill="none" />
+        <Circle cx={0} cy={0} r={radius} stroke="rgba(255,255,255,0.05)" strokeWidth={strokeWidth} fill="none" />
+        <Circle cx={0} cy={0} r={innerRadius1} stroke="rgba(255,255,255,0.03)" strokeWidth={12} fill="none" />
+        <Circle cx={0} cy={0} r={innerRadius2} stroke="rgba(255,255,255,0.03)" strokeWidth={12} fill="none" />
+        <Circle cx={0} cy={0} r={innerRadius3} stroke="rgba(255,255,255,0.03)" strokeWidth={12} fill="none" />
 
-        {/* Animated Progress Rings */}
-        {/* Main Score */}
-        <AnimatedCircle
-          cx={center} cy={center} r={radius}
-          stroke="url(#mainGrad)"
-          strokeWidth={strokeWidth}
-          strokeLinecap="round"
-          strokeDasharray={circumference}
-          animatedProps={animatedMainProps}
-          fill="none"
-          rotation="-90"
-          origin={`${center}, ${center}`}
-        />
-        
-        {/* Hydration */}
-        <AnimatedCircle
-          cx={center} cy={center} r={innerRadius1}
-          stroke="url(#hydrationGrad)"
-          strokeWidth={12}
-          strokeLinecap="round"
-          strokeDasharray={innerCircumference1}
-          animatedProps={animatedHydrationProps}
-          fill="none"
-          rotation="-90"
-          origin={`${center}, ${center}`}
-        />
+        {/* 
+          All circles start rotated -90deg to begin at the top.
+          Since (0,0) is the center, a simple transform works without origins.
+        */}
+        <G transform="rotate(-90)">
+          <AnimatedCircle
+            cx={0} cy={0} r={radius}
+            stroke="url(#mainGrad)"
+            strokeWidth={strokeWidth}
+            strokeLinecap="round"
+            strokeDasharray={circumference}
+            animatedProps={animatedMainProps}
+            fill="none"
+          />
+          
+          <AnimatedCircle
+            cx={0} cy={0} r={innerRadius1}
+            stroke="url(#hydrationGrad)"
+            strokeWidth={12}
+            strokeLinecap="round"
+            strokeDasharray={innerCircumference1}
+            animatedProps={animatedHydrationProps}
+            fill="none"
+          />
 
-        {/* Sleep */}
-        <AnimatedCircle
-          cx={center} cy={center} r={innerRadius2}
-          stroke="#8B5CF6"
-          strokeWidth={12}
-          strokeLinecap="round"
-          strokeDasharray={innerCircumference2}
-          animatedProps={animatedSleepProps}
-          fill="none"
-          rotation="-90"
-          origin={`${center}, ${center}`}
-        />
+          <AnimatedCircle
+            cx={0} cy={0} r={innerRadius2}
+            stroke="#8B5CF6"
+            strokeWidth={12}
+            strokeLinecap="round"
+            strokeDasharray={innerCircumference2}
+            animatedProps={animatedSleepProps}
+            fill="none"
+          />
 
-        {/* Habits */}
-        <AnimatedCircle
-          cx={center} cy={center} r={innerRadius3}
-          stroke="#10B981"
-          strokeWidth={12}
-          strokeLinecap="round"
-          strokeDasharray={innerCircumference3}
-          animatedProps={animatedHabitProps}
-          fill="none"
-          rotation="-90"
-          origin={`${center}, ${center}`}
-        />
+          <AnimatedCircle
+            cx={0} cy={0} r={innerRadius3}
+            stroke="#10B981"
+            strokeWidth={12}
+            strokeLinecap="round"
+            strokeDasharray={innerCircumference3}
+            animatedProps={animatedHabitProps}
+            fill="none"
+          />
+        </G>
       </Svg>
 
       {/* Center Score Text */}
@@ -159,7 +160,11 @@ export function HealthOverviewRing({
         <Typography variant="small" className="text-secondary-light dark:text-secondary-dark font-medium tracking-widest uppercase mb-1">
           WELLNESS
         </Typography>
-        <Typography style={{ fontSize: 56, fontWeight: '700', color: '#F8FAFC', lineHeight: 64 }}>
+        <Typography 
+          style={{ fontSize: 56, fontWeight: '700', color: '#F8FAFC', lineHeight: 64 }}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+        >
           {Math.round(score)}
         </Typography>
       </Animated.View>
