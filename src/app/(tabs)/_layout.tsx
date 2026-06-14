@@ -1,35 +1,28 @@
 import React from 'react';
 import { Tabs } from 'expo-router';
-import { LucideHome, LucideDroplet, LucideMoon, LucideCheckCircle, LucideUtensils, LucideMic } from 'lucide-react-native';
-import { View, TouchableOpacity } from 'react-native';
+import { LucideHome, LucideDroplet, LucideMoon, LucideCheckCircle, LucideUtensils, LucideUser } from 'lucide-react-native';
 import { theme } from '@/src/constants/theme';
-
-const AIButton = ({ onPress }: { onPress: () => void }) => (
-  <TouchableOpacity 
-    onPress={onPress}
-    className="bg-companion w-16 h-16 rounded-full items-center justify-center -mt-8 shadow-lg shadow-companion/30"
-    activeOpacity={0.8}
-  >
-    <LucideMic size={32} color="white" />
-  </TouchableOpacity>
-);
+import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export default function TabLayout() {
+  const colorScheme = useColorScheme();
+  const isDark = colorScheme === 'dark';
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
-          backgroundColor: 'white',
-          borderTopWidth: 0,
+          backgroundColor: isDark ? '#09090B' : '#FFFFFF',
+          borderTopWidth: 1,
+          borderTopColor: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)',
           height: 85,
           paddingBottom: 25,
           paddingTop: 10,
           elevation: 0,
-          shadowOpacity: 0,
         },
         tabBarActiveTintColor: theme.colors.primary,
-        tabBarInactiveTintColor: '#94A3B8',
+        tabBarInactiveTintColor: isDark ? '#71717A' : '#94A3B8',
       }}
     >
       <Tabs.Screen
@@ -47,12 +40,10 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="ai"
+        name="sleep"
         options={{
-          title: '',
-          tabBarButton: (props: any) => (
-            <AIButton onPress={() => props.onPress()} />
-          ),
+          title: 'Sleep',
+          tabBarIcon: ({ color }) => <LucideMoon size={24} color={color} />,
         }}
       />
       <Tabs.Screen
@@ -63,10 +54,23 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="nutrition"
+        options={{
+          title: 'Nutrition',
+          tabBarIcon: ({ color }) => <LucideUtensils size={24} color={color} />,
+        }}
+      />
+      <Tabs.Screen
         name="more"
         options={{
           title: 'More',
-          tabBarIcon: ({ color }) => <LucideUtensils size={24} color={color} />,
+          tabBarIcon: ({ color }) => <LucideUser size={24} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="ai"
+        options={{
+          href: null, // Hide from tab bar
         }}
       />
     </Tabs>
